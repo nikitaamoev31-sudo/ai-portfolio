@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vertical climbing gym — concept</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Fira+Sans:wght@400;600;700&display=swap" rel="stylesheet"><style>
+:root{--concrete:#DEDAD3;--ink:#1D1B19;--red:#E63B2E;--blue:#2F6BFF;--yellow:#FFC531;--green:#2DBE6C;--pink:#FF6FB5}
+*{box-sizing:border-box;margin:0}body{background:var(--concrete);color:var(--ink);font:400 18px/1.5 "Fira Sans",sans-serif;overflow:hidden}
+nav{display:flex;justify-content:space-between;padding:28px 64px;font-weight:600}.logo{font:400 30px Anton;letter-spacing:.5px}
+nav span{margin-left:32px}
+.hero{position:relative;height:640px;padding:30px 64px}
+h1{font:400 180px/.95 Anton;text-transform:uppercase;letter-spacing:-2px;position:relative;z-index:2}
+.hold{position:absolute;border-radius:46% 54% 38% 62%/55% 41% 59% 45%;z-index:3;box-shadow:inset -6px -8px 0 rgba(0,0,0,.18)}
+.side{position:absolute;right:64px;top:60px;width:420px;z-index:3;background:#fff;border-radius:6px;padding:30px}
+.side h2{font:400 34px Anton;margin-bottom:8px}.side p{margin-bottom:20px}
+.btn{display:block;text-align:center;background:var(--ink);color:#fff;padding:16px;font-weight:700;border-radius:4px}
+.routes{padding:10px 64px}.routes h3{font:400 34px Anton;margin-bottom:14px}
+.r{display:grid;grid-template-columns:60px 1fr 160px 140px;align-items:center;padding:14px 0;border-top:2px solid var(--ink);font-size:20px}
+.dot{width:34px;height:34px;border-radius:50%}.r b{font-family:Anton;font-weight:400;font-size:24px}
+@media(max-width:820px){body{overflow:visible!important}nav{padding:20px!important;flex-wrap:wrap;gap:10px}nav ul,nav>div:last-child{display:none!important}
+.hero{display:block!important;padding:20px!important;height:auto!important}.hero>*+*{margin-top:32px}h1{font-size:46px!important;letter-spacing:-1px!important}
+.side,.list{position:static!important;width:auto!important;margin:20px}.hold{display:none}.strip,.ages{display:block!important;margin:20px!important;padding:20px!important}
+.strip>div,.ages>div{margin-bottom:20px}.beans,.routes{padding:20px!important}.r{grid-template-columns:40px 1fr auto!important}.r span:last-child{display:none}
+.robot{grid-template-columns:repeat(12,20px)!important}.robot i{width:20px!important;height:20px!important}.facade{height:420px!important}.tag{transform:none!important}
+.price{padding:24px!important}td:nth-child(2){display:none}}</style></head><body>
+<nav><div class="logo">VERTICAL</div><div><span>Routes</span><span>Classes</span><span>Prices</span><span>Kids</span></div></nav>
+<section class="hero">
+<i class="hold" style="width:70px;height:56px;background:var(--red);left:560px;top:60px"></i>
+<i class="hold" style="width:54px;height:62px;background:var(--blue);left:470px;top:250px"></i>
+<i class="hold" style="width:80px;height:60px;background:var(--yellow);left:640px;top:300px"></i>
+<i class="hold" style="width:58px;height:50px;background:var(--green);left:380px;top:430px"></i>
+<i class="hold" style="width:66px;height:58px;background:var(--pink);left:600px;top:520px"></i>
+<i class="hold" style="width:50px;height:44px;background:var(--red);left:700px;top:150px"></i>
+<h1>Climb<br>after<br>work</h1>
+<div class="side"><h2>First visit: 25 ₾</h2><p>Shoes, chalk and a 30-minute intro with a coach are included. No experience needed.</p><span class="btn">Book your first visit</span>
+<p style="margin:18px 0 0;font-size:16px">Open 8:00–23:00 · Saburtalo</p></div></section>
+<section class="routes"><h3>New routes this week</h3>
+<div class="r"><i class="dot" style="background:var(--green)"></i><span>Warm-up wall, 12 problems</span><b>V0–V1</b><span>Beginner</span></div>
+<div class="r"><i class="dot" style="background:var(--blue)"></i><span>Slab "Glass staircase"</span><b>V3</b><span>Balance</span></div>
+<div class="r"><i class="dot" style="background:var(--red)"></i><span>Cave roof "Night train"</span><b>V6</b><span>Power</span></div>
+</section></body></html>

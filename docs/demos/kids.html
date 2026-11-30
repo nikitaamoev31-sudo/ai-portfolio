@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pixel Club — concept</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"><style>
+:root{--sky:#3BA9FF;--sun:#FFD23F;--ink:#16213E;--white:#fff;--pink:#FF5D8F;--green:#22C55E}
+*{box-sizing:border-box;margin:0}body{background:var(--sky);color:var(--ink);font:400 18px/1.5 Poppins,sans-serif;overflow:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;padding:26px 64px;color:#fff;font-weight:600}.logo{font:700 30px Poppins}
+nav span{margin-left:30px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;padding:30px 64px 40px;gap:40px;align-items:center}
+h1{font:700 84px/1.02 Poppins;color:#fff;letter-spacing:-2px}
+.lead{color:#EAF6FF;font-size:22px;margin:24px 0 34px;max-width:560px}
+.btn{background:var(--sun);color:var(--ink);font-weight:700;padding:20px 34px;border-radius:18px;box-shadow:0 8px 0 #C99E00;display:inline-block}
+.robot{display:grid;grid-template-columns:repeat(12,34px);gap:4px;justify-content:center;background:var(--ink);padding:30px;border-radius:28px}
+.robot i{width:34px;height:34px;border-radius:6px;display:block}
+.ages{background:#fff;border-radius:40px 40px 0 0;padding:44px 64px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;min-height:400px}
+.age{border-radius:24px;padding:28px}.age b{font-size:44px;display:block;line-height:1}.age h3{font-size:24px;margin:10px 0 6px}
+@media(max-width:820px){body{overflow:visible!important}nav{padding:20px!important;flex-wrap:wrap;gap:10px}nav ul,nav>div:last-child{display:none!important}
+.hero{display:block!important;padding:20px!important;height:auto!important}.hero>*+*{margin-top:32px}h1{font-size:46px!important;letter-spacing:-1px!important}
+.side,.list{position:static!important;width:auto!important;margin:20px}.hold{display:none}.strip,.ages{display:block!important;margin:20px!important;padding:20px!important}
+.strip>div,.ages>div{margin-bottom:20px}.beans,.routes{padding:20px!important}.r{grid-template-columns:40px 1fr auto!important}.r span:last-child{display:none}
+.robot{grid-template-columns:repeat(12,20px)!important}.robot i{width:20px!important;height:20px!important}.facade{height:420px!important}.tag{transform:none!important}
+.price{padding:24px!important}td:nth-child(2){display:none}}</style></head><body>
+<nav><div class="logo">Pixel Club</div><div><span>Courses</span><span>Teachers</span><span>For parents</span><span>Sign in</span></div></nav>
+<section class="hero"><div><h1>Your kid builds a real game in 8 weeks</h1>
+<p class="lead">Online coding classes for ages 7–14. Small groups of 6, live teacher, and a finished game to show friends at the end.</p>
+<span class="btn">Try a free lesson</span></div>
+<div class="robot" id="r"></div></section>
+<section class="ages"><div class="age" style="background:#FFF3C4"><b>7–9</b><h3>Scratch Games</h3><p>Drag-and-drop logic, first platformer.</p></div>
+<div class="age" style="background:#DDF0FF"><b>10–12</b><h3>Roblox Studio</h3><p>Build and publish a world friends can play.</p></div>
+<div class="age" style="background:#FFE0EB"><b>12–14</b><h3>Python</h3><p>Real code: a snake game and a Telegram bot.</p></div></section>
+<script>
+const m=["000111111000","001111111100","011211112110","011211112110","011111111110","001133331100","000111111000","444411114444","404444444404","404444444404","000550055000","000550055000"];
+const c={0:"transparent",1:"#3BA9FF",2:"#fff",3:"#FF5D8F",4:"#FFD23F",5:"#22C55E"};
+const r=document.getElementById("r");m.join("").split("").forEach(k=>{const i=document.createElement("i");i.style.background=c[k];r.appendChild(i)});
+</script></body></html>
