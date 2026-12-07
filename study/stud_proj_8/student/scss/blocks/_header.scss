@@ -1,0 +1,172 @@
+.header {
+  padding: 20px 0 19px;
+  border-bottom: $border-width solid $color-gainsboro;
+  font-family: $ff-ibm;
+  background-color: $color-white;
+
+  @include vp-1023 {
+    padding: 17px 0 16px;
+  }
+
+  &__content {
+    position: relative;
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 20px;
+
+    @include vp-1023 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__left-col {
+    display: flex;
+    align-items: center;
+  }
+
+  &__menu {
+    display: flex;
+    width: 60px;
+    height: 40px;
+    background-color: transparent;
+    padding: 0;
+    border: none;
+    color: $color-blue-charcoa;
+    align-items: center;
+    justify-content: center;
+    margin: 0 70px 0 0;
+
+    @include vp-1023 {
+      width: 47px;
+      height: 20px;
+    }
+
+    @include vp-767 {
+      margin: 0 69px 0 0;
+    }
+
+  }
+
+  &__menu-icon {
+    height: 23px;
+    width: 60px;
+
+    @include vp-1023 {
+      height: 18px;
+      width: 47px;
+    }
+  }
+
+  &__logo-link {
+    height: 26px;
+    width: 114px;
+    display: flex;
+    color: $color-blue-charcoa;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 0.7;
+    }
+
+    @include vp-1023 {
+      height: 24px;
+      width: 105px;
+    }
+
+    @include vp-767 {
+      height: 20px;
+      width: 88px;
+    }
+  }
+
+  &__logo {
+    height: 100%;
+    width: 100%;
+  }
+
+  &__page {
+    font-size: $font-18;
+    line-height: $lh-26;
+    display: block;
+    color: $color-black;
+
+    @media (max-width: 1199px) {
+      font-size: $font-16;
+      line-height: $lh-20;
+    }
+
+    @media (max-width: 1100px) {
+      font-size: $font-14;
+      line-height: $lh-18;
+    }
+
+    @include vp-1023 {
+      display: none;
+    }
+  }
+
+  &__right-col {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 40px;
+    font-size: $font-18;
+    line-height: $lh-22;
+
+    @media (max-width: 1199px) {
+      font-size: $font-16;
+      line-height: $lh-20;
+    }
+
+    @media (max-width: 1100px) {
+      font-size: $font-14;
+      line-height: $lh-18;
+    }
+
+    @include vp-1023 {
+      gap: 20px;
+      font-size: $font-14;
+    }
+  }
+
+  &__link {
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+
+    @include vp-767 {
+      display: none;
+    }
+  }
+
+  &__phone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 0.7;
+    }
+  }
+
+  &__phone-text {
+    @include vp-1023 {
+      display: none;
+    }
+  }
+
+  &__phone-icon {
+    height: 24px;
+    width: 24px;
+    display: none;
+
+    @include vp-1023 {
+      display: flex;
+    }
+  }
+}
+
+

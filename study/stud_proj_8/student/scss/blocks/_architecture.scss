@@ -1,0 +1,72 @@
+.architecture {
+  &__header {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    column-gap: min(84px, 4.86vw);
+    margin-bottom: 40px;
+
+    @include vp-1023 {
+      column-gap: 19px;
+      margin-bottom: 20px;
+    }
+
+    @include vp-767 {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 40px;
+      padding: 0 20px;
+      text-align: center;
+    }
+  }
+
+  &__title {
+    max-width: 400px;
+    color: $color-fallow;
+    @include tenor($fs-h2, $lh-h2);
+
+    @include vp-1023 {
+      max-width: 230px;
+      @include tenor($fs-h2-tablet, $lh-h2-tablet);
+    }
+
+    @include vp-767 {
+      max-width: none;
+      @include tenor($fs-h2-mobile, $lh-h2-mobile);
+    }
+  }
+
+  &__text {
+    grid-column: 3;
+    margin-top: 18px;
+    @include text($fs-text, $lh-text);
+
+    @include vp-1023 {
+      margin-top: 15px;
+      @include text($fs-text-small, $lh-text-small);
+    }
+
+    @include vp-767 {
+      margin-top: 0;
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: min(84px, 4.86vw);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include vp-1023 {
+      column-gap: 19px;
+    }
+
+    @include vp-767 {
+      column-gap: 10px;
+    }
+  }
+}

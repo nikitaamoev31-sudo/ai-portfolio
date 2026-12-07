@@ -1,0 +1,18 @@
+.container {
+  width: 100%;
+  max-width: 1728px;
+  margin: 0 auto;
+  padding: 0 min(180px, 10.42vw);
+
+  @include vp-1023 {
+    padding: 0 20px;
+  }
+
+  &--wide {
+    padding: 0 50px;
+
+    @include vp-1023 {
+      padding: 0 20px;
+    }
+  }
+}

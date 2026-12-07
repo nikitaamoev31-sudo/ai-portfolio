@@ -1,0 +1,28 @@
+// Переиспользуемая карточка-арка: фото со скруглением или рамка
+.arch {
+  overflow: hidden;
+
+  &--bottom {
+    border-radius: 0 0 $radius-arch $radius-arch;
+  }
+
+  &--top {
+    border-radius: $radius-arch $radius-arch 0 0;
+  }
+
+  &--outline {
+    overflow: visible;
+    border: $border-width solid $color-fallow;
+    border-bottom: none;
+    border-radius: $radius-arch $radius-arch 0 0;
+  }
+
+  &__picture {
+    height: 100%;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+  }
+}

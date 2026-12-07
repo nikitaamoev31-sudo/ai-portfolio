@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сайт путешественников</title>
+    <meta name="description" content="Товары для путешественников по пересечённой местности: бинокль, компас и карта.">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://dummyjson.com" crossorigin>
+    <link rel="preload" as="image" href="/img/hero-1920.webp" type="image/webp"
+        imagesrcset="/img/hero-960.webp 960w, /img/hero-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+
+    <link rel="stylesheet" href="/css/normalize.css">
+    <link rel="stylesheet" href="/css/style.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" /></noscript>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js" defer></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.js"
+        integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs/dist/bundles/anime.umd.min.js" defer></script>
+    <script>
+        let animate;
+        document.addEventListener('DOMContentLoaded', () => {
+            ({ animate } = anime);
+        });
+    </script>
+    <script src="https://unpkg.com/imask" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container header__container">
+            <a href="#" class="header__link opacity">Главная</a>
+            <a href="#" class="header__link opacity">Товары</a>
+            <a href="#" class="header__link opacity">О нас</a>
+            <a href="#" class="header__link opacity">Контакты</a>
+
+            <div class="header_social">
+                <a href="#" class="header_social__link" aria-label="Мы во ВКонтакте">
+                    <img src="/img/vk.webp" alt="ВКонтакте" width="36" height="36">
+                </a>
+                <a href="#" class="header_social__link" aria-label="Мы в MAX">
+                    <img src="/img/max.webp" alt="MAX" width="36" height="36">
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="loader" role="status" aria-label="Загрузка">
+        <svg fill="black" aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z" opacity=".25" />
+            <path
+                d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z">
+                <animateTransform attributeName="transform" type="rotate" dur="0.75s" values="0 12 12;360 12 12"
+                    repeatCount="indefinite" />
+            </path>
+        </svg>
+    </div>
+
+    <script>
+        async function getInfo() {
+            const loader = document.querySelector(".loader");
+            try {
+                const req = await fetch('https://dummyjson.com/products?delay=2000');
+                const jsonData = await req.json();
+                console.log(jsonData);
+            }
+            catch (err) {
+                console.error(err);
+            }
+            finally {
+                loader.classList.add("hide");
+                loader.setAttribute("aria-hidden", "true");
+            }
+        }
+
+        getInfo();
+    </script>
+
+
+    <div class="hero">
+        <div class="container">
+            <h1>Сайт по пересечённой местности</h1>
+        </div>
+    </div>
+
+
+
+    <div class="cards">
+        <div class="container">
+            <h2 class="cards__title">Товары для путешественников</h2>
+            <div class="cards__grid">
+                <div class="card">
+                    <img src="/img/binocular-800.webp" srcset="/img/binocular-500.webp 500w, /img/binocular-800.webp 800w"
+                        sizes="(max-width: 900px) 100vw, 33vw" width="800" height="533"
+                        decoding="async" alt="Бинокль на газете" class="card__img">
+                    <h3 class="card__title">Бинокль</h3>
+                    <p class="card__text">
+                        Поможет в любой сложной ситуации, когда нужно подглядеть за чем-то или за кем-то
+                    </p>
+                    <button class="card__btn" type="button" aria-label="Добавить в корзину">
+                        <img alt="" width="36" height="36" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48IS0tINCh0LrQsNGH0LDQvdC+INGBINGB0LDQudGC0LAgc3ZnNC5ydSAvIERvd25sb2FkZWQgZnJvbSBzdmc0LnJ1IC0tPgo8c3ZnIHdpZHRoPSI4MDBweCIgaGVpZ2h0PSI4MDBweCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNMi4zMTA2MyAxMS4yNDI1QzIuMTUyODUgMTAuNjExNCAyLjYzMDIxIDEwIDMuMjgwNzggMTBIMjAuNzE5MkMyMS4zNjk4IDEwIDIxLjg0NzIgMTAuNjExNCAyMS42ODk0IDExLjI0MjVMMTkuODc4NyAxOC40ODUxQzE5LjY1NjEgMTkuMzc1NCAxOC44NTYyIDIwIDE3LjkzODQgMjBINi4wNjE1NUM1LjE0MzgyIDIwIDQuMzQzODUgMTkuMzc1NCA0LjEyMTI3IDE4LjQ4NTFMMi4zMTA2MyAxMS4yNDI1WiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTkgMTRWMTYiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTE1IDE0VjE2IiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik02IDEwTDEwIDQiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTE4IDEwTDE0IDQiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+" />
+                    </button>
+                </div>
+                <div class="card">
+                    <img src="/img/compass-800.webp" srcset="/img/compass-500.webp 500w, /img/compass-800.webp 800w"
+                        sizes="(max-width: 900px) 100vw, 33vw" width="800" height="571"
+                        decoding="async" alt="Компас в руке" class="card__img">
+                    <h3 class="card__title">Компас</h3>
+                    <p class="card__text">
+                        Удивительный девайс, который всегда указывает на одно конкретное место, до которого почему-то
+                        никто до сих пор не дошёл. Но вы можете попытаться!
+                    </p>
+                    <button class="card__btn" type="button" aria-label="Добавить в корзину">
+                        <img alt="" width="36" height="36" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48IS0tINCh0LrQsNGH0LDQvdC+INGBINGB0LDQudGC0LAgc3ZnNC5ydSAvIERvd25sb2FkZWQgZnJvbSBzdmc0LnJ1IC0tPgo8c3ZnIHdpZHRoPSI4MDBweCIgaGVpZ2h0PSI4MDBweCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNMi4zMTA2MyAxMS4yNDI1QzIuMTUyODUgMTAuNjExNCAyLjYzMDIxIDEwIDMuMjgwNzggMTBIMjAuNzE5MkMyMS4zNjk4IDEwIDIxLjg0NzIgMTAuNjExNCAyMS42ODk0IDExLjI0MjVMMTkuODc4NyAxOC40ODUxQzE5LjY1NjEgMTkuMzc1NCAxOC44NTYyIDIwIDE3LjkzODQgMjBINi4wNjE1NUM1LjE0MzgyIDIwIDQuMzQzODUgMTkuMzc1NCA0LjEyMTI3IDE4LjQ4NTFMMi4zMTA2MyAxMS4yNDI1WiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTkgMTRWMTYiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTE1IDE0VjE2IiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik02IDEwTDEwIDQiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTE4IDEwTDE0IDQiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+" />
+                    </button>
+                </div>
+                <div class="card">
+                    <img src="/img/map-800.webp" srcset="/img/map-500.webp 500w, /img/map-800.webp 800w"
+                        sizes="(max-width: 900px) 100vw, 33vw" width="800" height="533"
+                        decoding="async" alt="Человек изучает карту" class="card__img">
+                    <h3 class="card__title">Карта</h3>
+                    <p class="card__text">
+                        Удивительный аналог навигатора, который почему-то не показывает, где ты находишься, пока ты сам
+                        не нарисуешь (лучше карандашом)
+                    </p>
+                    <button class="card__btn" type="button" aria-label="Добавить в корзину">
+                        <img alt="" width="36" height="36" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48IS0tINCh0LrQsNGH0LDQvdC+INGBINGB0LDQudGC0LAgc3ZnNC5ydSAvIERvd25sb2FkZWQgZnJvbSBzdmc0LnJ1IC0tPgo8c3ZnIHdpZHRoPSI4MDBweCIgaGVpZ2h0PSI4MDBweCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNMi4zMTA2MyAxMS4yNDI1QzIuMTUyODUgMTAuNjExNCAyLjYzMDIxIDEwIDMuMjgwNzggMTBIMjAuNzE5MkMyMS4zNjk4IDEwIDIxLjg0NzIgMTAuNjExNCAyMS42ODk0IDExLjI0MjVMMTkuODc4NyAxOC40ODUxQzE5LjY1NjEgMTkuMzc1NCAxOC44NTYyIDIwIDE3LjkzODQgMjBINi4wNjE1NUM1LjE0MzgyIDIwIDQuMzQzODUgMTkuMzc1NCA0LjEyMTI3IDE4LjQ4NTFMMi4zMTA2MyAxMS4yNDI1WiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTkgMTRWMTYiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTE1IDE0VjE2IiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik02IDEwTDEwIDQiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTE4IDEwTDE0IDQiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+" />
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <video class="video" controls preload="none" poster="/video/poster.webp" width="1280" height="720"
+            aria-label="Видео о путешествиях">
+            <source src="/video/video.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"' />
+            <source src="/video/video.webm" type="video/webm" />
+            <source src="/video/video.mp4" type="video/mp4" />
+        </video>
+    </div>
+</body>
+
+</html>

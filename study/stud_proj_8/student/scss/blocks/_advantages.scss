@@ -1,0 +1,135 @@
+.advantages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+  margin: 0;
+  padding: 100px 20px 40px;
+  list-style: none;
+
+  @include vp-1023 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    gap: 0 40px;
+    padding: 0;
+  }
+
+  @include vp-767 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 40px;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 200px;
+    text-align: center;
+
+    @include vp-1023 {
+      max-width: none;
+    }
+
+    &--park {
+      @include vp-767 {
+        margin-top: 50px;
+      }
+    }
+
+    &--pool {
+      @include vp-1023 {
+        margin-top: 20px;
+      }
+
+      @include vp-767 {
+        margin-top: 0;
+      }
+    }
+
+    &--flats {
+      @include vp-1023 {
+        margin-top: 80px;
+      }
+
+      @include vp-767 {
+        margin-top: 0;
+      }
+    }
+  }
+
+  &__value {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+    color: $color-fallow;
+    @include tenor($font-48, $lh-48, $ls-none);
+
+    @include vp-1023 {
+      gap: 5px;
+      @include tenor($font-40, $lh-40, $ls-none);
+    }
+
+    @include vp-767 {
+      margin-bottom: 0;
+      @include tenor($font-28, $lh-36, $ls-none);
+    }
+  }
+
+  &__unit {
+    margin-top: 21px;
+    @include tenor($font-20, $lh-24, $ls-none);
+
+    @include vp-1023 {
+      margin-top: 19px;
+      @include tenor($font-14, $lh-18, $ls-none);
+    }
+
+    @include vp-767 {
+      margin-top: 13px;
+    }
+  }
+
+  &__text {
+    display: block;
+    @include text($fs-text, $lh-text);
+
+    @include vp-1023 {
+      @include text($fs-text-small, $lh-text-small);
+    }
+  }
+
+  &__icon {
+    display: none;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    color: $color-fallow;
+    pointer-events: none;
+
+    @include vp-1023 {
+      display: block;
+    }
+
+    &--top {
+      @include vp-1023 {
+        margin-bottom: 20px;
+      }
+
+      @include vp-767 {
+        margin-bottom: 10px;
+      }
+    }
+
+    &--bottom {
+      @include vp-1023 {
+        margin-top: 20px;
+      }
+
+      @include vp-767 {
+        margin-top: 10px;
+      }
+    }
+  }
+}

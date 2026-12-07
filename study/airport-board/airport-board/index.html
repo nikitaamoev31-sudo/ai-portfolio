@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Онлайн-табло аэропорта</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page">
+  <main class="app">
+    <header class="app__top">
+      <div class="header">
+        <h1 class="header__title">Онлайн-табло</h1>
+      </div>
+      <label class="search">
+        <span class="visually-hidden">Поиск по направлению</span>
+        <input class="search__input" type="search" placeholder="Поиск по направлению" autocomplete="off">
+      </label>
+    </header>
+
+    <section class="app__board" aria-label="Расписание рейсов">
+      <div class="tabs">
+        <button class="tabs__btn tabs__btn--active" type="button" aria-pressed="true" data-type="departure">Вылет</button>
+        <button class="tabs__btn" type="button" aria-pressed="false" data-type="arrival">Прилет</button>
+      </div>
+      <table class="board">
+        <thead class="board__head">
+          <tr>
+            <th class="board__th" scope="col">Дата</th>
+            <th class="board__th" scope="col">Время</th>
+            <th class="board__th" scope="col">Направление</th>
+            <th class="board__th" scope="col">Рейс</th>
+            <th class="board__th" scope="col">Авиакомпания</th>
+            <th class="board__th" scope="col">Статус</th>
+          </tr>
+        </thead>
+        <tbody class="board__body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/board.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', initBoard);</script>
+</body>
+</html>

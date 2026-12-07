@@ -1,0 +1,146 @@
+.project {
+  &__gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: $section-gap;
+
+    margin-top: 0;
+    padding: 0;
+    list-style: none;
+
+    @include vp-1023 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-bottom: $section-gap-tablet;
+    }
+
+    @include vp-767 {
+      grid-template-columns: minmax(0, 1fr);
+      margin-bottom: $section-gap-mobile;
+    }
+  }
+
+  &__photo {
+    &--second {
+      @include vp-1023 {
+        display: none;
+      }
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 456 / 600;
+    padding: 40px 20px;
+    text-align: center;
+
+    @include vp-1023 {
+      aspect-ratio: 266 / 350;
+      padding: 20px 10px;
+    }
+
+    @include vp-767 {
+      aspect-ratio: 335 / 400;
+      padding-top: 60px;
+    }
+  }
+
+  &__emblem {
+    flex-shrink: 0;
+    width: 110px;
+    height: 146px;
+    margin-bottom: 30px;
+    color: $color-fallow;
+
+    @include vp-1023 {
+      width: 70px;
+      height: 94px;
+      margin-bottom: 20px;
+    }
+
+    @include vp-767 {
+      width: 60px;
+      height: 80px;
+    }
+  }
+
+  &__label {
+    margin-bottom: 10px;
+    color: $color-fallow;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    @include text($fs-text, $lh-text);
+
+    @include vp-1023 {
+      margin-bottom: 5px;
+      @include text($fs-text-small, $lh-text-small);
+    }
+
+    @include vp-767 {
+      margin-bottom: 10px;
+      @include text($font-10, $lh-14);
+    }
+  }
+
+  &__title {
+    max-width: 380px;
+    margin-bottom: 40px;
+    @include tenor(clamp(28px, 2.55vw, 44px), 1.14);
+
+    @include vp-1023 {
+      max-width: 240px;
+      margin-bottom: 20px;
+      @include tenor($font-28, $lh-32);
+    }
+
+    @include vp-767 {
+      max-width: 200px;
+      margin-bottom: 15px;
+      @include tenor($font-24, $lh-28);
+    }
+  }
+
+  &__address {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    @include text($fs-text, $lh-text);
+
+    @include vp-1023 {
+      gap: 10px;
+      @include text($fs-text-small, $lh-text-small);
+    }
+
+    @include vp-767 {
+      gap: 5px;
+    }
+  }
+
+  &__pin {
+    width: 24px;
+    height: 24px;
+    color: $color-fallow;
+
+    @include vp-1023 {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  &__lead {
+    color: $color-fallow;
+    text-align: center;
+    @include tenor($fs-h2, $lh-h2);
+
+    @include vp-1023 {
+      @include tenor($fs-h2-tablet, $lh-h2-tablet);
+    }
+
+    @include vp-767 {
+      @include tenor($fs-h2-mobile, $lh-h2-mobile);
+    }
+  }
+}

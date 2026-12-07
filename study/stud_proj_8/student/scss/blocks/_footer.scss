@@ -1,0 +1,176 @@
+.footer {
+  background-color: $color-blue-charcoa;
+  padding: 60px 0 38px;
+
+  @include vp-1023 {
+    padding: 40px 0;
+  }
+
+  &__wrapper {
+    display: grid;
+    grid-template-columns: 1fr 760px;
+    gap: 50px;
+    margin: 0 0 40px 0;
+
+    @media (max-width: 1250px) {
+      grid-template-columns: 1fr auto;
+    }
+
+    @include vp-1023 {
+      gap: 30px;
+      grid-template-columns: 1fr 470px;
+    }
+
+    @include vp-767 {
+      gap: 40px;
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    @include vp-767 {
+      align-items: center;
+    }
+  }
+
+  &__logo-link {
+    color: $color-white;
+    margin: 0 0 40px;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 0.7;
+    }
+
+    @include vp-767 {
+      margin: 0 0 30px;
+    }
+
+  }
+
+  &__logo {
+    display: block;
+    height: 34px;
+    width: 149px;
+
+    @include vp-1023 {
+      height: 24px;
+      width: 105px;
+    }
+
+    @include vp-767 {
+      height: 20px;
+      width: 88px;
+    }
+  }
+
+  &__contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0 0 40px;
+
+    @include vp-767 {
+      margin: 0 0 30px;
+    }
+  }
+
+  &__link {
+    font-size: $font-18;
+    line-height: $lh-26;
+    color: $color-white;
+    display: flex;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 0.7;
+    }
+
+    @include vp-1023 {
+      font-size: $font-14;
+      line-height: $lh-20;
+    }
+  }
+
+  &__phone {
+    color: $color-white;
+    font-size: $font-24;
+    line-height: $lh-32;
+    letter-spacing: 0.02em;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 0.7;
+    }
+
+    @include vp-1023 {
+      font-size: $font-20;
+      line-height: $lh-24;
+      letter-spacing: -0.02em;
+    }
+
+    @include vp-767 {
+      line-height: $lh-22;
+    }
+  }
+
+  &__right {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__link-list {
+    display: grid;
+    grid-template-columns: 320px 320px;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+    gap: 20px 120px;
+    justify-content: end;
+
+    @media (max-width: 1250px) {
+      gap: 20px 50px;
+      grid-template-columns: max-content max-content;
+    }
+
+    @include vp-1023 {
+      grid-template-columns: 220px 220px;
+      gap: 15px 30px;
+    }
+
+    @include vp-767 {
+      grid-template-columns: 1fr;
+      gap: 15px;
+      margin: 0;
+    }
+  }
+
+  &__link-item {
+    @include vp-767 {
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+  &__copyright {
+    margin: auto 0 0 0;
+    color: $color-white-50;
+    font-size: $font-12;
+    line-height: $lh-16;
+
+    @include vp-1023 {
+      font-size: $font-10;
+      line-height: $lh-14;
+      max-width: 470px;
+    }
+
+    @include vp-767 {
+      text-align: center;
+      max-width: unset;
+    }
+  }
+}

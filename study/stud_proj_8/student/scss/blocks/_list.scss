@@ -1,0 +1,39 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include vp-1023 {
+    gap: 10px;
+  }
+
+  &__item {
+    position: relative;
+    padding-left: 16px;
+    @include text($fs-text, $lh-text);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: $color-fallow;
+      pointer-events: none;
+    }
+
+    @include vp-1023 {
+      padding-left: 14px;
+      @include text($fs-text-small, $lh-text-small);
+
+      &::before {
+        top: 7px;
+      }
+    }
+  }
+}

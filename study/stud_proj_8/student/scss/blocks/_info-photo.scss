@@ -1,0 +1,33 @@
+// Фото-арка с подписью
+.info-photo {
+  &__picture {
+    margin-bottom: 20px;
+  }
+
+  &__image {
+    width: 100%;
+    aspect-ratio: 400 / 700;
+
+    @include vp-1023 {
+      aspect-ratio: 230 / 410;
+    }
+
+    @include vp-767 {
+      aspect-ratio: 160 / 285;
+    }
+  }
+
+  &__caption {
+    color: $color-fallow;
+    text-align: center;
+    @include tenor($fs-caption, $lh-caption);
+
+    @include vp-1023 {
+      @include tenor($fs-caption-tablet, $lh-caption-tablet);
+    }
+
+    @include vp-767 {
+      @include tenor($fs-caption-mobile, $lh-caption-mobile);
+    }
+  }
+}

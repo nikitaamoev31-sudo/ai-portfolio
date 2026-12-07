@@ -1,0 +1,61 @@
+.hero {
+  position: relative;
+
+  &__media {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(180deg, $color-black-0 69%, $color-black 100%);
+      pointer-events: none;
+
+      @include vp-767 {
+        content: none;
+      }
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 740px;
+
+    @include vp-1023 {
+      height: 460px;
+    }
+
+    @include vp-767 {
+      height: 300px;
+    }
+  }
+
+  &__container {
+    position: absolute;
+    right: 0;
+    bottom: 30px;
+    left: 0;
+
+    @include vp-767 {
+      position: static;
+      padding-top: 20px;
+    }
+  }
+
+  &__title {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    @include tenor(clamp(40px, 3.47vw, 60px), 1.17);
+
+    @include vp-1023 {
+      max-width: 520px;
+      @include tenor($font-40, $lh-46);
+    }
+
+    @include vp-767 {
+      max-width: none;
+      @include tenor($font-28, $lh-36);
+    }
+  }
+}

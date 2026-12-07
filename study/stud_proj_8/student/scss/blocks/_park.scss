@@ -1,0 +1,158 @@
+.park {
+  &__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 700fr) minmax(0, 495fr);
+    align-items: center;
+    column-gap: min(173px, 10vw);
+    margin-bottom: $section-gap;
+
+    @include vp-1023 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 48px;
+      margin-bottom: $section-gap-tablet;
+    }
+
+    @include vp-767 {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 40px;
+      margin-bottom: $section-gap-mobile;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+  }
+
+  &__title {
+    max-width: 440px;
+    margin-bottom: 30px;
+    color: $color-fallow;
+    @include tenor($fs-h2, $lh-h2);
+
+    @include vp-1023 {
+      max-width: none;
+      margin-bottom: 20px;
+      @include tenor($fs-h2-tablet, $lh-h2-tablet);
+    }
+
+    @include vp-767 {
+      margin-bottom: 15px;
+      @include tenor($fs-h2-mobile, $lh-h2-mobile);
+    }
+  }
+
+  &__area {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: min(85px, 4.92vw);
+
+    @include vp-1023 {
+      column-gap: 31px;
+    }
+
+    @include vp-767 {
+      column-gap: 30px;
+    }
+  }
+
+  &__line {
+    position: relative;
+    display: block;
+    height: 16px;
+    margin-top: 42px;
+    color: $color-fallow;
+    pointer-events: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 0;
+      left: 10px;
+      height: 1px;
+      background-color: currentColor;
+    }
+
+    &--right {
+      transform: scaleX(-1);
+    }
+
+    @include vp-1023 {
+      height: 12px;
+      margin-top: 29px;
+
+      &::before {
+        left: 8px;
+      }
+    }
+
+    @include vp-767 {
+      margin-top: 19px;
+    }
+  }
+
+  &__arrow {
+    display: block;
+    width: 16px;
+    height: 16px;
+
+    @include vp-1023 {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  &__square {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+
+    @include vp-1023 {
+      gap: 20px;
+    }
+  }
+
+  &__number {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    color: $color-fallow;
+    @include tenor($fs-number, $lh-number, $ls-number);
+
+    @include vp-1023 {
+      gap: 5px;
+      @include tenor($fs-number-tablet, $lh-number-tablet, $ls-number);
+    }
+
+    @include vp-767 {
+      @include tenor($fs-number-mobile, $lh-number-mobile, $ls-number);
+    }
+  }
+
+  &__unit {
+    position: relative;
+    top: 64px;
+    height: 0;
+    @include tenor($font-34, $lh-44, $ls-none);
+
+    @include vp-1023 {
+      top: 21px;
+      @include tenor($font-14, $lh-18, $ls-tenor);
+    }
+
+    @include vp-767 {
+      top: 34px;
+    }
+  }
+
+  &__caption {
+    @include text($fs-text, $lh-text);
+
+    @include vp-1023 {
+      @include text($fs-text-small, $lh-text-small);
+    }
+  }
+}

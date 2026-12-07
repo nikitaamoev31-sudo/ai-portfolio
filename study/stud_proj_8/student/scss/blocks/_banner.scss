@@ -1,0 +1,28 @@
+.banner {
+  --banner-height: 740px;
+
+  @include vp-1023 {
+    --banner-height: 460px;
+  }
+
+  @include vp-767 {
+    --banner-height: 300px;
+  }
+
+  &--lobby {
+    --banner-height: 500px;
+
+    @include vp-1023 {
+      --banner-height: 280px;
+    }
+
+    @include vp-767 {
+      --banner-height: 200px;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: var(--banner-height);
+  }
+}

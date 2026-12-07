@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Онлайн-табло — администратор</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page page--admin">
+  <main class="app">
+    <header class="app__top">
+      <div class="header">
+        <h1 class="header__title">Онлайн-табло</h1>
+        <button class="header__edit" type="button" aria-pressed="false">редактирование</button>
+        <button class="btn header__save" type="button">Сохранить изменения</button>
+      </div>
+
+      <label class="search">
+        <span class="visually-hidden">Поиск по направлению</span>
+        <input class="search__input" type="search" placeholder="Поиск по направлению" autocomplete="off">
+      </label>
+
+      <form class="add-form" novalidate>
+        <h2 class="add-form__title">Добавить рейс</h2>
+        <div class="add-form__fields">
+          <label class="field field--date">
+            <span class="visually-hidden">Дата</span>
+            <input class="field__control" name="date" type="text" placeholder="Дата" aria-describedby="err-date">
+            <span class="field__error" id="err-date" data-error-for="date"></span>
+          </label>
+          <label class="field field--time">
+            <span class="visually-hidden">Время</span>
+            <input class="field__control" name="time" type="text" placeholder="Время" aria-describedby="err-time">
+            <span class="field__error" id="err-time" data-error-for="time"></span>
+          </label>
+          <label class="field field--direction">
+            <span class="visually-hidden">Направление</span>
+            <select class="field__control field__control--select" name="direction" aria-describedby="err-direction">
+              <option value="">Направление</option>
+            </select>
+            <span class="field__error" id="err-direction" data-error-for="direction"></span>
+          </label>
+          <label class="field field--flight">
+            <span class="visually-hidden">Рейс</span>
+            <input class="field__control" name="flight" type="text" placeholder="Рейс" maxlength="7" aria-describedby="err-flight">
+            <span class="field__error" id="err-flight" data-error-for="flight"></span>
+          </label>
+          <label class="field field--airline">
+            <span class="visually-hidden">Авиакомпания</span>
+            <select class="field__control field__control--select" name="airline" aria-describedby="err-airline">
+              <option value="">Авиакомпания</option>
+            </select>
+            <span class="field__error" id="err-airline" data-error-for="airline"></span>
+          </label>
+          <label class="field field--status">
+            <span class="visually-hidden">Статус</span>
+            <select class="field__control field__control--select" name="status" aria-describedby="err-status">
+              <option value="">Статус</option>
+            </select>
+            <span class="field__error" id="err-status" data-error-for="status"></span>
+          </label>
+          <label class="field field--type">
+            <span class="visually-hidden">Тип</span>
+            <select class="field__control field__control--select" name="type" aria-describedby="err-type">
+              <option value="">Тип</option>
+            </select>
+            <span class="field__error" id="err-type" data-error-for="type"></span>
+          </label>
+        </div>
+        <button class="btn add-form__submit" type="submit">Добавить</button>
+      </form>
+    </header>
+
+    <section class="app__board" aria-label="Расписание рейсов">
+      <div class="tabs">
+        <button class="tabs__btn tabs__btn--active" type="button" aria-pressed="true" data-type="departure">Вылет</button>
+        <button class="tabs__btn" type="button" aria-pressed="false" data-type="arrival">Прилет</button>
+      </div>
+      <table class="board">
+        <thead class="board__head">
+          <tr>
+            <th class="board__th" scope="col">Дата</th>
+            <th class="board__th" scope="col">Время</th>
+            <th class="board__th" scope="col">Направление</th>
+            <th class="board__th" scope="col">Рейс</th>
+            <th class="board__th" scope="col">Авиакомпания</th>
+            <th class="board__th" scope="col">Статус</th>
+            <th class="board__th board__th--delete" scope="col"><span class="visually-hidden">Удалить</span></th>
+          </tr>
+        </thead>
+        <tbody class="board__body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

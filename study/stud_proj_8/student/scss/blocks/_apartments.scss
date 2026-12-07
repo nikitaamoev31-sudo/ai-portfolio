@@ -1,0 +1,115 @@
+.apartments {
+  &__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 570fr) minmax(0, 400fr) minmax(0, 400fr);
+    align-items: center;
+
+    @include vp-1023 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 40px;
+    }
+
+    @include vp-767 {
+      row-gap: 30px;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-right: 15%;
+
+    @include vp-1023 {
+      grid-column: 1 / -1;
+      align-items: center;
+      justify-self: center;
+      padding-right: 0;
+      text-align: center;
+    }
+  }
+
+  &__title {
+    margin-bottom: 30px;
+    color: $color-fallow;
+    @include tenor($fs-h2, $lh-h2);
+
+    @include vp-1023 {
+      margin-bottom: 20px;
+      @include tenor($fs-h2-tablet, $lh-h2-tablet);
+    }
+
+    @include vp-767 {
+      margin-bottom: 15px;
+      @include tenor($fs-h2-mobile, $lh-h2-mobile);
+    }
+  }
+
+  &__text {
+    margin-bottom: 40px;
+    @include text($fs-text, $lh-text);
+
+    @include vp-1023 {
+      margin-bottom: 20px;
+      @include text($fs-text-small, $lh-text-small);
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    gap: 40px;
+    aspect-ratio: 400 / 700;
+    padding: 20px;
+    color: $color-fallow;
+    text-align: center;
+
+    @include vp-1023 {
+      gap: 20px;
+      aspect-ratio: 230 / 410;
+      padding: 10px;
+    }
+
+    @include vp-767 {
+      aspect-ratio: 160 / 285;
+    }
+  }
+
+  &__number {
+    @include tenor($fs-number, $lh-number, $ls-number);
+
+    @include vp-1023 {
+      @include tenor($fs-number-tablet, $lh-number-tablet, $ls-number);
+    }
+
+    @include vp-767 {
+      @include tenor($fs-number-mobile, $lh-number-mobile, $ls-number);
+    }
+  }
+
+  &__caption {
+    max-width: 260px;
+    @include tenor($fs-caption, $lh-caption);
+
+    @include vp-1023 {
+      max-width: 160px;
+      @include tenor($fs-caption-tablet, $lh-caption-tablet);
+    }
+
+    @include vp-767 {
+      max-width: 140px;
+      @include tenor($fs-caption-mobile, $lh-caption-mobile);
+    }
+  }
+
+  &__photo {
+    align-self: stretch;
+  }
+
+  &__image {
+    aspect-ratio: 400 / 700;
+  }
+}

@@ -1,0 +1,13 @@
+.main {
+  &__section {
+    margin-bottom: $section-gap;
+
+    @include vp-1023 {
+      margin-bottom: $section-gap-tablet;
+    }
+
+    @include vp-767 {
+      margin-bottom: $section-gap-mobile;
+    }
+  }
+}

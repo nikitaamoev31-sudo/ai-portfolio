@@ -1,0 +1,57 @@
+.infra {
+  &__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 800fr) minmax(260px, 400fr);
+    align-items: center;
+    column-gap: min(168px, 9.72vw);
+
+    @include vp-1023 {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 80px;
+    }
+
+    @include vp-767 {
+      row-gap: 60px;
+    }
+  }
+
+  &__intro {
+    margin-bottom: 30px;
+    @include text($fs-text, $lh-text);
+
+    @include vp-1023 {
+      margin-bottom: 20px;
+      @include text($fs-text-small, $lh-text-small);
+    }
+
+    @include vp-767 {
+      margin-bottom: 15px;
+    }
+  }
+
+  &__lists {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 28px;
+
+    @include vp-1023 {
+      column-gap: 60px;
+    }
+
+    @include vp-767 {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 10px;
+    }
+  }
+
+  &__advantages {
+    aspect-ratio: 400 / 700;
+
+    @include vp-1023 {
+      aspect-ratio: auto;
+      border: none;
+      border-radius: 0;
+    }
+  }
+}

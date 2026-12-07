@@ -1,0 +1,28 @@
+@mixin vp-1023 {
+  @media (max-width: $vp-tablet) {
+    @content;
+  }
+}
+
+@mixin vp-767 {
+  @media (max-width: $vp-mobile) {
+    @content;
+  }
+}
+
+// Заголовки и подписи шрифтом Tenor Sans
+@mixin tenor($size, $height, $spacing: $ls-tenor) {
+  font-family: $ff-tenor;
+  font-size: $size;
+  font-weight: $fw-light;
+  line-height: $height;
+  letter-spacing: $spacing;
+  text-transform: uppercase;
+}
+
+// Основной текст
+@mixin text($size, $height) {
+  font-family: $ff-roboto;
+  font-size: $size;
+  line-height: $height;
+}

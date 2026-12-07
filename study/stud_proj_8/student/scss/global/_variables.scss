@@ -1,0 +1,105 @@
+// Colors
+
+$color-white: #ffffff;
+$color-black: #000000;
+$color-gainsboro: #e2e2e2;
+$color-blue-charcoa: #1d252d;
+$color-mischka: #a7a8aa;
+$color-rustic-red: #390417;
+$color-fallow: #c49a6c;
+$color-trout: #4a5157;
+$color-ecru-white: #d6d2c4;
+
+$color-white-50: rgba(255, 255, 255, 0.5);
+$color-black-0: rgba(0, 0, 0, 0);
+
+
+// Typography
+
+$ff-roboto: "Roboto Flex", "Arial", sans-serif;
+$ff-tenor: "Tenor Sans", "Arial", sans-serif;
+$ff-ibm: "IBM Plex Sans", "Arial", sans-serif;
+
+// Viewport
+
+$vp-tablet: 1023px;
+$vp-mobile: 767px;
+
+
+// Spacing
+
+$section-gap: 120px;
+$section-gap-tablet: 80px;
+$section-gap-mobile: 60px;
+
+// Shapes
+
+$radius-arch: 600px;
+$border-width: 1px;
+
+// Font sizes
+
+$fs-text: 18px;
+$lh-text: 26px;
+$fs-text-small: 14px;
+$lh-text-small: 20px;
+
+$fs-h2: clamp(24px, 1.97vw, 34px);
+$lh-h2: 1.3;
+$fs-h2-tablet: 24px;
+$lh-h2-tablet: 30px;
+$fs-h2-mobile: 20px;
+$lh-h2-mobile: 24px;
+
+$fs-caption: 20px;
+$lh-caption: 26px;
+$fs-caption-tablet: 14px;
+$lh-caption-tablet: 18px;
+$fs-caption-mobile: 12px;
+$lh-caption-mobile: 16px;
+
+$fs-number: clamp(90px, 8.1vw, 140px);
+$lh-number: 100px;
+$fs-number-tablet: 90px;
+$lh-number-tablet: 70px;
+$fs-number-mobile: 70px;
+$lh-number-mobile: 50px;
+$ls-number: -0.04em;
+
+
+// Type scale
+
+$font-10: 10px;
+$font-12: 12px;
+$font-14: 14px;
+$font-16: 16px;
+$font-18: 18px;
+$font-20: 20px;
+$font-24: 24px;
+$font-28: 28px;
+$font-34: 34px;
+$font-40: 40px;
+$font-48: 48px;
+
+$lh-14: 14px;
+$lh-16: 16px;
+$lh-18: 18px;
+$lh-20: 20px;
+$lh-22: 22px;
+$lh-24: 24px;
+$lh-26: 26px;
+$lh-28: 28px;
+$lh-32: 32px;
+$lh-36: 36px;
+$lh-40: 40px;
+$lh-44: 44px;
+$lh-46: 46px;
+$lh-48: 48px;
+
+$fw-light: 300;
+$ls-tenor: -0.08em;
+$ls-none: 0;
+
+// Animation
+
+$transition: 0.3s ease;

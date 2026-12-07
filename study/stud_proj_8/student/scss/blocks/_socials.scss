@@ -1,0 +1,36 @@
+.socials {
+  display: flex;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  align-items: center;
+  gap: 32px;
+
+  @include vp-1023 {
+    gap: 20px;
+  }
+
+  @include vp-767 {
+    gap: 30px;
+  }
+
+  &__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $color-trout;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-ecru-white;
+    }
+
+    // Увеличенная область нажатия без изменения раскладки
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+    }
+  }
+}

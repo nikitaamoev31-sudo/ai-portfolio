@@ -1,0 +1,36 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 220px;
+  min-height: 60px;
+  padding: 16px 40px;
+  border: $border-width solid $color-fallow;
+  border-radius: 0 40px;
+  background-color: transparent;
+  color: $color-fallow;
+  font-family: $ff-roboto;
+  font-size: $font-18;
+  font-weight: $fw-light;
+  line-height: $lh-26;
+  cursor: pointer;
+  transition: background-color $transition, color $transition;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $color-fallow;
+    color: $color-rustic-red;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  @include vp-1023 {
+    min-width: 180px;
+    min-height: 50px;
+    padding: 14px 30px;
+    font-size: $font-14;
+    line-height: $lh-20;
+  }
+}
